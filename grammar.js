@@ -20,6 +20,7 @@ module.exports = grammar({
   ],
 
   inline: $ => [
+    $._line,
     $._literal_definition,
     $._seperator,
     $._column_list_definition,
@@ -48,29 +49,31 @@ module.exports = grammar({
 
   rules: {
 
-    program: $ => choice(
-      $.shebang,
-      prec(2,seq(
-        optional(choice(
-          seq($.shebang, token.immediate(/\r?\n/)),
-          alias($.comment_block_BOF, $.comment_block)
-        )),
-        repeat($._line),
-        optional(choice(
-          $.progn,
-          $.system_command,
-          alias(token(/[kp]\)[^\r\n]*/), $.dsl),
-          alias($._line_comment, $.comment),
-          alias($.comment_terminal,$.comment))) // due to EOF
-      ))),
+    program: $ => seq(
+      // BOF stuff
+      optional(choice(
+        $.shebang,
+        alias($.comment_BOF, $.comment),
+        alias($.comment_block_BOF, $.comment_block)
+        // NOTE we should add an optional new line here but it's alot of code for little gain
+        // we can instead rely on the "empty new line" to handle the remaining new line character
+      )),
+      repeat($._line),
+      optional(choice(
+        $.progn,
+        $.system_command,
+        $.dsl,
+        alias($.comment_terminal,$.comment))) // due to EOF
+    ),
 
     _line: $ => choice(
       seq($.system_command, /\r?\n/),
       seq($.progn, /\r?\n/),
-      seq(alias(token(/[kp]\)[^\r\n]*/), $.dsl), token.immediate(/\r?\n/)),
-      seq(alias($._line_comment, $.comment),  token.immediate(/\r?\n/)),
+      seq($.dsl , token.immediate(/\r?\n/)),
       /\r?\n/
     ),
+
+    dsl: $ => token(/[kp]\)[^\r\n]*/),
 
     // a line in q is an implicit progn, returning the last expression
     progn: $ => prec.right(seq(
@@ -590,8 +593,6 @@ module.exports = grammar({
 
     comment: $ => /(\r?\n)?\/[^\n]*/,
 
-    _line_comment: $ => token(prec(100, /\/[^\r\n]*[^ \t\r\n][^\r\n]*/)),
-
     // multiline coments have to start with / then end with \
     // comment blocks have the flush with left side
     comment_block: $ => seq(
@@ -599,7 +600,10 @@ module.exports = grammar({
       $._comment_block_body
     ),
 
-    // comment block that starts at BOF
+    // comment that starts at BOF (no starting new line)
+    comment_BOF: $ => token.immediate(prec(3, /\/[^\n]*/)),
+
+    // comment block that starts at BOF (no starting new line)
     comment_block_BOF: $ => seq(
       token.immediate(prec(3, /\/[ \t]*\r?\n/)),
       $._comment_block_body
@@ -714,7 +718,7 @@ module.exports = grammar({
     shebang: $ => seq(
       token.immediate('#!'),
       optional(token.immediate(/[ \t]+/)),
-      alias(token.immediate(/.*/), $.executable),
+      alias(token.immediate(/[^\n]*/), $.executable),
     )
   }
 });
