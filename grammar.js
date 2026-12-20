@@ -20,6 +20,7 @@ module.exports = grammar({
   ],
 
   inline: $ => [
+    $._line,
     $._literal_definition,
     $._seperator,
     $._column_list_definition,
