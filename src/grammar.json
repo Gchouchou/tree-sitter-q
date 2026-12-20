@@ -197,17 +197,6 @@
         }
       ]
     },
-    "_line_comment": {
-      "type": "TOKEN",
-      "content": {
-        "type": "PREC",
-        "value": 100,
-        "content": {
-          "type": "PATTERN",
-          "value": "\\/[^\\r\\n]*[^ \\t\\r\\n][^\\r\\n]*"
-        }
-      }
-    },
     "progn": {
       "type": "PREC_RIGHT",
       "value": 0,
@@ -2512,11 +2501,11 @@
                 "members": [
                   {
                     "type": "PATTERN",
-                    "value": "-?\\d+\\.?\\d*(e-?\\d+)?e"
+                    "value": "-?\\d+\\.?\\d*(e[-+]?\\d+)?e"
                   },
                   {
                     "type": "PATTERN",
-                    "value": "-?\\.\\d+(e-?\\d+)?e"
+                    "value": "-?\\.\\d+(e[-+]?\\d+)?e"
                   },
                   {
                     "type": "PATTERN",
@@ -3040,6 +3029,17 @@
     "comment": {
       "type": "PATTERN",
       "value": "(\\r?\\n)?\\/[^\\n]*"
+    },
+    "_line_comment": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 100,
+        "content": {
+          "type": "PATTERN",
+          "value": "\\/[^\\r\\n]*[^ \\t\\r\\n][^\\r\\n]*"
+        }
+      }
     },
     "comment_block": {
       "type": "SEQ",
