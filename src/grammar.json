@@ -24,6 +24,15 @@
                   },
                   "named": true,
                   "value": "comment"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "comment_block_BOF"
+                  },
+                  "named": true,
+                  "value": "comment_block"
                 }
               ]
             },
@@ -54,16 +63,8 @@
                   "name": "system_command"
                 },
                 {
-                  "type": "ALIAS",
-                  "content": {
-                    "type": "TOKEN",
-                    "content": {
-                      "type": "PATTERN",
-                      "value": "[kp]\\)[^\\r\\n]*"
-                    }
-                  },
-                  "named": true,
-                  "value": "dsl"
+                  "type": "SYMBOL",
+                  "name": "dsl"
                 },
                 {
                   "type": "ALIAS",
@@ -116,16 +117,8 @@
           "type": "SEQ",
           "members": [
             {
-              "type": "ALIAS",
-              "content": {
-                "type": "TOKEN",
-                "content": {
-                  "type": "PATTERN",
-                  "value": "[kp]\\)[^\\r\\n]*"
-                }
-              },
-              "named": true,
-              "value": "dsl"
+              "type": "SYMBOL",
+              "name": "dsl"
             },
             {
               "type": "IMMEDIATE_TOKEN",
@@ -141,6 +134,13 @@
           "value": "\\r?\\n"
         }
       ]
+    },
+    "dsl": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "[kp]\\)[^\\r\\n]*"
+      }
     },
     "progn": {
       "type": "PREC_RIGHT",
@@ -3007,7 +3007,18 @@
       ]
     },
     "comment_BOF": {
-      "type": "CHOICE",
+      "type": "IMMEDIATE_TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 3,
+        "content": {
+          "type": "PATTERN",
+          "value": "\\/[^\\n]*"
+        }
+      }
+    },
+    "comment_block_BOF": {
+      "type": "SEQ",
       "members": [
         {
           "type": "IMMEDIATE_TOKEN",
@@ -3016,29 +3027,13 @@
             "value": 3,
             "content": {
               "type": "PATTERN",
-              "value": "\\/[^\\n]*"
+              "value": "\\/[ \\t]*\\r?\\n"
             }
           }
         },
         {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "IMMEDIATE_TOKEN",
-              "content": {
-                "type": "PREC",
-                "value": 3,
-                "content": {
-                  "type": "PATTERN",
-                  "value": "\\/[ \\t]*\\r?\\n"
-                }
-              }
-            },
-            {
-              "type": "SYMBOL",
-              "name": "_comment_block_body"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "_comment_block_body"
         }
       ]
     },
@@ -3734,6 +3729,7 @@
     }
   ],
   "inline": [
+    "_line",
     "_literal_definition",
     "_seperator",
     "_column_list_definition",

@@ -1939,6 +1939,10 @@
           "named": true
         },
         {
+          "type": "comment_block",
+          "named": true
+        },
+        {
           "type": "dsl",
           "named": true
         },
