@@ -612,8 +612,7 @@ module.exports = grammar({
       )))),
       token.immediate(choice(
         prec(1,/\\[ \t]*/), // ending comment block
-        // EOF
-        /[^\n\\][^\n]*/ // not \ immediately
+        /[^\n]*/ // EOF
       ))
     ),
 

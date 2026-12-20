@@ -300,3 +300,21 @@ sweet
   (progn
     (variable
       (identifier))))
+
+===
+comment bock at eod
+===
+1+1
+/
+
+-1 "32424"
+
+---
+
+(program
+  (progn
+    (func_app
+      (number)
+      (builtin_infix_func)
+      (number)))
+  (comment_block))
