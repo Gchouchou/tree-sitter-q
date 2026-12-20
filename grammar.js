@@ -476,11 +476,11 @@ module.exports = grammar({
         // year.month.dateD, timestamp type
         /[12]\d{3}\.(0\d|1[012])\.([0-2]\d|3[01])D/,
         // year.month.dateDhour, timestamp type
-        /[12]\d{3}\.(0\d|1[012])\.([0-2]\d|3[01])D([01]\d|2[0124]):?/,
+        /[12]\d{3}\.(0\d|1[012])\.([0-2]\d|3[01])D([01]\d|2[0-4]):?/,
         // year.month.dateDhour:minute,
-        /[12]\d{3}\.(0\d|1[012])\.([0-2]\d|3[01])D([01]\d|2[0124]):[0-5]\d:?/,
+        /[12]\d{3}\.(0\d|1[012])\.([0-2]\d|3[01])D([01]\d|2[0-4]):[0-5]\d:?/,
         // year.month.dateDhour:minute:second.miliseconds,
-        /[12]\d{3}\.(0\d|1[012])\.([0-2]\d|3[01])D([01]\d|2[0124]):[0-5]\d:[0-5]\d(\.\d*)?/,
+        /[12]\d{3}\.(0\d|1[012])\.([0-2]\d|3[01])D([01]\d|2[0-4]):[0-5]\d:[0-5]\d(\.\d*)?/,
         // special
         /-?0[NnWw]p/,
       )), $.timestamp),
@@ -511,7 +511,18 @@ module.exports = grammar({
         /-?\d+D\d{2}:[0-5]\d:[0-5]\d(\.\d*)?/,
         /0[NnWw]n/
       )), $.timespan),
-      alias(token(choice(/0[Nn]z/, /-?0[wW]z/)), $.datetime)
+      alias(token(choice(
+        // year.month.dateT, datetime type
+        /[12]\d{3}\.(0\d|1[012])\.([0-2]\d|3[01])T/,
+        // year.month.dateThour, datetime type
+        /[12]\d{3}\.(0\d|1[012])\.([0-2]\d|3[01])T([01]\d|2[0-4]):?/,
+        // year.month.dateThour:minute,
+        /[12]\d{3}\.(0\d|1[012])\.([0-2]\d|3[01])T([01]\d|2[0-4]):[0-5]\d:?/,
+        // year.month.dateThour:minute:second.miliseconds,
+        /[12]\d{3}\.(0\d|1[012])\.([0-2]\d|3[01])T([01]\d|2[0-4]):[0-5]\d:[0-5]\d(\.\d*)?/,
+        /0[Nn]z/,
+        /-?0[wW]z/
+      )), $.datetime)
     )),
 
     temporal_list: $ => prec(10,seq(
