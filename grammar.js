@@ -445,8 +445,8 @@ module.exports = grammar({
         /-0[Ww]f?/
       )), $.float),
       alias(token(choice(
-        /-?\d+\.?\d*(e-?\d+)?e/,
-        /-?\.\d+(e-?\d+)?e/,
+        /-?\d+\.?\d*(e[-+]?\d+)?e/,
+        /-?\.\d+(e[-+]?\d+)?e/,
         /0[NWnw]e/,
         /-0[Ww]e/
       )), $.real),
