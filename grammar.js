@@ -389,7 +389,7 @@ module.exports = grammar({
     ),
 
     parenthesis_exp: $ => seq(
-      seq('(', $._expression, ')')
+      '(', $._expression, ')'
     ),
 
     // all the regex is after this
