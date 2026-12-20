@@ -54,7 +54,7 @@ module.exports = grammar({
         $.shebang,
         alias($.comment_BOF, $.comment),
         alias($.comment_block_BOF, $.comment_block)
-        // NOTE we should add a new line here but it's alot of code for little gain
+        // NOTE we should add an optional new line here but it's alot of code for little gain
         // we can instead rely on the "empty new line" to handle the remaining new line character
       )),
       repeat($._line),
@@ -599,9 +599,10 @@ module.exports = grammar({
       $._comment_block_body
     ),
 
-    // comment or comment block that starts at BOF
+    // comment that starts at BOF (no starting new line)
     comment_BOF: $ => token.immediate(prec(3, /\/[^\n]*/)),
 
+    // comment block that starts at BOF (no starting new line)
     comment_block_BOF: $ => seq(
       token.immediate(prec(3, /\/[ \t]*\r?\n/)),
       $._comment_block_body
