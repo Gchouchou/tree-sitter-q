@@ -167,7 +167,7 @@
                 },
                 {
                   "type": "SYMBOL",
-                  "name": "_seperator"
+                  "name": "_separator"
                 }
               ]
             }
@@ -200,7 +200,7 @@
                   },
                   {
                     "type": "SYMBOL",
-                    "name": "_seperator"
+                    "name": "_separator"
                   }
                 ]
               }
@@ -209,7 +209,7 @@
         ]
       }
     },
-    "_seperator": {
+    "_separator": {
       "type": "PREC_RIGHT",
       "value": 0,
       "content": {
@@ -360,7 +360,7 @@
                 },
                 {
                   "type": "SYMBOL",
-                  "name": "_seperator"
+                  "name": "_separator"
                 }
               ]
             }
@@ -683,7 +683,7 @@
           "members": [
             {
               "type": "SYMBOL",
-              "name": "_seperator"
+              "name": "_separator"
             },
             {
               "type": "BLANK"
@@ -739,7 +739,7 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "_seperator"
+                "name": "_separator"
               },
               {
                 "type": "SYMBOL",
@@ -832,7 +832,7 @@
                     "members": [
                       {
                         "type": "SYMBOL",
-                        "name": "_seperator"
+                        "name": "_separator"
                       },
                       {
                         "type": "CHOICE",
@@ -1037,7 +1037,7 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "_seperator"
+                "name": "_separator"
               },
               {
                 "type": "CHOICE",
@@ -2000,7 +2000,7 @@
                         },
                         {
                           "type": "SYMBOL",
-                          "name": "_seperator"
+                          "name": "_separator"
                         }
                       ]
                     },
@@ -3731,7 +3731,7 @@
   "inline": [
     "_line",
     "_literal_definition",
-    "_seperator",
+    "_separator",
     "_column_list_definition",
     "_infix_func",
     "_atomic_exp",

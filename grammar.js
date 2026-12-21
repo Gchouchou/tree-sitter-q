@@ -22,7 +22,7 @@ module.exports = grammar({
   inline: $ => [
     $._line,
     $._literal_definition,
-    $._seperator,
+    $._separator,
     $._column_list_definition,
     $._infix_func,
     $._atomic_exp,
@@ -77,12 +77,12 @@ module.exports = grammar({
 
     // a line in q is an implicit progn, returning the last expression
     progn: $ => prec.right(seq(
-      repeat(seq(optional($._expression),$._seperator)),
-      choice(field("output", $._expression), seq(optional($._expression),$._seperator))
+      repeat(seq(optional($._expression),$._separator)),
+      choice(field("output", $._expression), seq(optional($._expression),$._separator))
     )),
 
     // semicolon catches whitespaces
-    _seperator: $ => prec.right(alias(';', $.semicolon)),
+    _separator: $ => prec.right(alias(';', $.semicolon)),
 
     _expression: $ => prec(
       -1,
@@ -109,7 +109,7 @@ module.exports = grammar({
 
     bracket_progn: $ => prec(-1, seq(
       '[',
-      repeat(seq(optional($._expression),$._seperator)),
+      repeat(seq(optional($._expression),$._separator)),
       optional(field("output", $._expression)),
       ']'
     )),
@@ -182,7 +182,7 @@ module.exports = grammar({
         field("keyed_columns",$.table_keys)
       ),
       // non keyed columns
-      optional($._seperator),optional($._column_list_definition),
+      optional($._separator),optional($._column_list_definition),
       ')'
     ),
 
@@ -190,7 +190,7 @@ module.exports = grammar({
 
     _column_list_definition: $ => seq(
       $._expression,
-      repeat(seq($._seperator, $._expression)),
+      repeat(seq($._separator, $._expression)),
     ),
 
     func_definition: $ => seq(
@@ -205,7 +205,7 @@ module.exports = grammar({
       optional(
         seq(
           optional($._expression),
-          repeat1(seq($._seperator,optional($._expression))))),
+          repeat1(seq($._separator,optional($._expression))))),
       ')'
     ),
 
@@ -235,7 +235,7 @@ module.exports = grammar({
       optional($._expression),
       // we alias semicolon since projections could be important
       repeat(
-        seq($._seperator,optional($._expression))
+        seq($._separator,optional($._expression))
       ),
       ']'
     ),
@@ -369,7 +369,7 @@ module.exports = grammar({
       choice(
         field("limit",$._subexpression),
         seq(
-          optional(seq(field("limit", $._subexpression), $._seperator)),
+          optional(seq(field("limit", $._subexpression), $._separator)),
           $.order_expression)
       ),
       ']'
