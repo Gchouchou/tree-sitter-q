@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.13)
 
 project(tree-sitter-q
-        VERSION "0.2.14"
+        VERSION "1.0.0"
         DESCRIPTION "A treesitter parser for q"
         HOMEPAGE_URL "https://github.com/gchouchou/tree-sitter-q.git"
         LANGUAGES C)

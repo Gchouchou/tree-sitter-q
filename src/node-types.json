@@ -237,11 +237,13 @@
   {
     "type": "comment",
     "named": true,
+    "extra": true,
     "fields": {}
   },
   {
     "type": "comment_block",
     "named": true,
+    "extra": true,
     "fields": {}
   },
   {
